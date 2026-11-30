@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Haocun Ye — Homepage · 叶浩存 | Multimodal LLMs, ICT CAS</title>
-  <meta name="description" content="Haocun Ye's homepage (叶浩存) — PhD student at ICT, Chinese Academy of Sciences. Multimodal large models: training, RLVR post-training, and trustworthy evaluation. First author at AAAI 2025 and EMNLP 2026.">
+  <title>Haocun Ye (叶浩存) · PhD student at ICT, Chinese Academy of Sciences</title>
+  <meta name="description" content="Haocun Ye (叶浩存), PhD student at the Institute of Computing Technology, Chinese Academy of Sciences. Papers on RL post-training of vision-language models, shortcuts in clinical-text benchmarks, and diffusion image editing.">
   <link rel="canonical" href="https://haocunye.site/">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf6ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171511">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Haocun Ye Homepage">
-  <meta property="og:title" content="Haocun Ye — Homepage · 叶浩存">
-  <meta property="og:description" content="Haocun Ye's homepage — PhD student at ICT, Chinese Academy of Sciences, working on multimodal large models.">
+  <meta property="og:site_name" content="Haocun Ye">
+  <meta property="og:title" content="Haocun Ye (叶浩存)">
+  <meta property="og:description" content="PhD student at ICT, Chinese Academy of Sciences. When the score goes up, what did the model learn?">
   <meta property="og:url" content="https://haocunye.site/">
   <meta property="og:image" content="https://haocunye.site/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Haocun Ye, PhD student at ICT, Chinese Academy of Sciences">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- 结构化数据:帮助 Google 把这个站识别为「Haocun Ye 的个人主页」
-       并与 Scholar/GitHub/ORCID 档案关联 -->
+  <!-- 结构化数据:帮助搜索引擎把本站识别为 Haocun Ye 的个人主页,并关联 Scholar/GitHub/ORCID -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "Haocun Ye Homepage",
-        "alternateName": ["叶浩存的个人主页", "Haocun Ye's Homepage"],
+        "name": "Haocun Ye",
+        "alternateName": ["叶浩存的个人主页", "Haocun Ye's homepage"],
         "url": "https://haocunye.site/"
       },
       {
@@ -41,9 +44,10 @@
           "name": "Institute of Computing Technology, Chinese Academy of Sciences"
         },
         "knowsAbout": [
-          "Multimodal large language models",
           "Reinforcement learning with verifiable rewards",
-          "Benchmark evaluation",
+          "Vision-language models",
+          "Shortcut learning",
+          "Medical imaging datasets",
           "Diffusion models"
         ],
         "sameAs": [
@@ -124,9 +128,9 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="eyebrow hero-kicker">PhD student · ICT, Chinese Academy of Sciences</span>
-            <h1 class="hero-name">Haocun Ye<span class="hero-name-zh" lang="zh-Hans">叶浩存</span></h1>
-            <p class="hero-role">Multimodal large models — training, RLVR post-training, and trustworthy evaluation. Advised by Prof.&nbsp;Yiqiang Chen.</p>
-            <blockquote class="hero-question">&ldquo;When a benchmark score goes up, did the model <span class="q-mark">actually</span> acquire the ability the benchmark claims to measure?&rdquo;</blockquote>
+            <h1 class="hero-name">Haocun Ye <span class="hero-name-zh" lang="zh-Hans">叶浩存</span></h1>
+            <p class="hero-role">I train and test vision-language models, mostly with reinforcement learning, and try to work out where their answers come from. I’m advised by Prof.&nbsp;Yiqiang Chen.</p>
+            <p class="hero-question">When the score goes up, what did the model <span class="q-mark">learn</span>?</p>
             <div class="hero-links">
               <a href="mailto:despair_eyes@qq.com">Email</a>
               <a href="https://scholar.google.com/citations?user=CaPPENgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
@@ -136,7 +140,7 @@
             </div>
           </div>
           <figure class="hero-portrait">
-            <img src="assets/images/photo-portrait.jpg" width="1066" height="1600" alt="Portrait of Haocun Ye" fetchpriority="high">
+            <img src="assets/images/photo-portrait.jpg" width="860" height="1291" alt="Portrait of Haocun Ye" fetchpriority="high">
           </figure>
         </div>
       </div>
@@ -151,24 +155,32 @@
         </header>
         <ul class="news-list reveal">
           <li class="news-item">
-            <time datetime="2026-08">Aug 2026</time>
-            <p><strong>CRAFT</strong> — <em>The Diagnosis Is Already in the Notes</em> — accepted to <strong>Findings of EMNLP 2026</strong> (first author).</p>
+            <time datetime="2026-10">Oct 2026</time>
+            <p>Attended EMNLP 2026 in Budapest, where our paper on diagnostic shortcuts in clinical notes appeared.</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-10">Oct 2026</time>
+            <p>Received the <strong>BYD Scholarship</strong> of the University of Chinese Academy of Sciences, one of four recipients at ICT.</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-10">Oct 2026</time>
+            <p>Posted <a href="https://arxiv.org/abs/2610.01908" target="_blank" rel="noopener noreferrer">Same Reward, Different Skills</a> on arXiv. It is under review at ICLR 2027.</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2026-09">Sep 2026</time>
+            <p>Started a research internship at <strong>Kling AI, Kuaishou</strong>, working on evaluation for video generation.</p>
           </li>
           <li class="news-item">
             <time datetime="2026-08">Aug 2026</time>
-            <p><strong>KnowMeBenchV2</strong> accepted to the <strong>EMNLP 2026</strong> main conference (co-author).</p>
-          </li>
-          <li class="news-item">
-            <time datetime="2025">2025</time>
-            <p>Received the ICT <strong>Outstanding Master&rsquo;s Student Award</strong>.</p>
-          </li>
-          <li class="news-item">
-            <time datetime="2025">2025</time>
-            <p>Invention patent <strong>granted</strong>: a training method for large models in ophthalmology.</p>
+            <p>Two papers accepted at EMNLP 2026: CRAFT, our clinical-notes audit (first author), and KnowMeBenchV2, an oral (co-author).</p>
           </li>
           <li class="news-item">
             <time datetime="2025-02">Feb 2025</time>
-            <p><strong>VersaFusion</strong> presented at <strong>AAAI 2025</strong> (first author).</p>
+            <p>Received ICT’s Outstanding Master’s Student Scholarship for 2024.</p>
+          </li>
+          <li class="news-item">
+            <time datetime="2025-02">Feb 2025</time>
+            <p>VersaFusion, my first-author paper on diffusion image editing, appeared at AAAI 2025.</p>
           </li>
         </ul>
       </div>
@@ -179,50 +191,38 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-label"><span class="section-no">02</span><span class="section-eyebrow">Publications</span></p>
-          <h2 class="section-title">Selected publications</h2>
+          <h2 class="section-title">Publications</h2>
         </header>
 
         <ol class="pub-list">
           <li>
-            <article class="pub-item reveal">
-              <div class="pub-thumb">
-                <img src="assets/images/project-learning-without-looking.png" width="1280" height="720" alt="Conceptual cover of Learning Without Looking" loading="lazy">
-              </div>
+            <article class="pub-item pub-item--feature reveal">
+              <figure class="pub-figure">
+                <img src="assets/figures/same-reward-fig1.png" width="2200" height="690" alt="Figure 1 of the paper: the training setup, gains with real images and with gray canvases, and the effect of mixing constructed tasks into the training data." loading="lazy">
+                <figcaption>(a) Ordinary training data and our constructed tasks, each trained with real images and with gray canvases. (b) On ordinary data, gray canvases recover much of the gain, and neither run gets better at finding targets. On the constructed tasks, only real images help. (c) The discovery gain as constructed tasks make up more of the training mix.</figcaption>
+              </figure>
               <div class="pub-body">
-                <h3 class="pub-title">Learning Without Looking: Image-Dependent Gains from Image-Free RLVR</h3>
-                <p class="pub-authors"><strong>Haocun Ye</strong> et&nbsp;al.</p>
-                <span class="pub-venue">In preparation</span>
-                <p class="pub-note">When RLVR lifts a vision-language model&rsquo;s visual-reasoning scores, is the model learning to see — or just learning to take the test? Standard benchmarks can&rsquo;t tell the two apart. A controlled train&nbsp;&times;&nbsp;test visual-visibility design separates the sources of the gain, and FlipTrack — paired images differing in one key visual fact, scored so the answer must flip — makes text-prior-only strategies score zero by construction. The recurring pattern: scores can rise while reliance on the image quietly degrades. Code and benchmark will be released with the paper.</p>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="pub-item reveal">
-              <div class="pub-thumb">
-                <img src="assets/images/project-craft.png" width="1280" height="720" alt="CRAFT channel-wise audit overview" loading="lazy">
-              </div>
-              <div class="pub-body">
-                <h3 class="pub-title">The Diagnosis Is Already in the Notes: A Channel-Wise Audit of Diagnostic Shortcuts in Clinical-Text Benchmarks</h3>
-                <p class="pub-authors"><strong>Haocun Ye</strong>, Xinlong Jiang, Yuanyuan Hu, Shubai Chen, Tingyu Wu, Zhenkun Zheng, Caijiao Yi, Teng Zhang, Liuxin Wang, Tong Zhao, Heping Xu, Weiwei Dai, Yiqiang Chen</p>
-                <span class="pub-venue">Findings of EMNLP 2026</span>
-                <p class="pub-note">Diagnosis-redacted clinical records still recover the diagnosis at 0.944 macro-AUROC. CRAFT is a portable audit protocol that reports each channel&rsquo;s shortcut floor, so fusion gains are read against what the text alone already gives away.</p>
+                <h3 class="pub-title">Same Reward, Different Skills: When Multimodal RL Learns to Look</h3>
+                <p class="pub-authors"><strong>Haocun Ye</strong>, Xinlong Jiang, Qile Chen, Bingyu Wang, Teng Zhang, Shubai Chen, Tingyu Wu, Zhenkun Zheng, Yiqiang Chen</p>
+                <span class="pub-venue">Preprint · under review at ICLR 2027</span>
+                <p class="pub-note">Reinforcement learning with verifiable rewards (RLVR) raises a vision-language model’s benchmark scores even when every training image is swapped for a gray canvas: at 3B, gray-canvas training gets about half of the gain that real images give. So a higher score doesn’t show that the model learned to look. We built training tasks that can only be solved from the image. Two versions of a scene differ in one point, and the answer changes with it. With the same GRPO recipe and reward, Qwen2.5-VL-7B goes from 0.425 to 0.875 at finding the target in held-out scenes, while a matched run on gray canvases gains almost nothing.</p>
                 <div class="pub-links">
-                  <a href="https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes" target="_blank" rel="noopener noreferrer">[Code]</a>
-                  <a href="blog/posts/2026-08-28-the-diagnosis-is-already-in-the-notes.html">[Blog]</a>
+                  <a href="https://arxiv.org/abs/2610.01908" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                  <a href="https://github.com/yhc98002-bit/learning-without-looking" target="_blank" rel="noopener noreferrer">[Code]</a>
+                  <a href="https://huggingface.co/datasets/Despaireyes613/learning-without-looking" target="_blank" rel="noopener noreferrer">[Data &amp; model]</a>
                   <details class="pub-bib">
                     <summary>[BibTeX]</summary>
-                    <pre>@inproceedings{ye2026diagnosis,
-  title     = {The Diagnosis Is Already in the Notes: A Channel-Wise
-               Audit of Diagnostic Shortcuts in Clinical-Text Benchmarks},
-  author    = {Ye, Haocun and Jiang, Xinlong and Hu, Yuanyuan and Chen, Shubai
-               and Wu, Tingyu and Zheng, Zhenkun and Yi, Caijiao and Zhang, Teng
-               and Wang, Liuxin and Zhao, Tong and Xu, Heping and Dai, Weiwei
-               and Chen, Yiqiang},
-  booktitle = {Findings of the Association for Computational Linguistics:
-               EMNLP 2026},
-  year      = {2026},
-  note      = {Code: \url{https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes}}
+                    <pre>@misc{ye2026samereward,
+  title         = {Same Reward, Different Skills: When Multimodal RL
+                   Learns to Look},
+  author        = {Ye, Haocun and Jiang, Xinlong and Chen, Qile and Wang, Bingyu
+                   and Zhang, Teng and Chen, Shubai and Wu, Tingyu
+                   and Zheng, Zhenkun and Chen, Yiqiang},
+  year          = {2026},
+  eprint        = {2610.01908},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2610.01908}
 }</pre>
                   </details>
                 </div>
@@ -233,17 +233,36 @@
           <li>
             <article class="pub-item reveal">
               <div class="pub-thumb">
-                <img src="assets/images/pub-knowmebenchv2.jpg" width="1600" height="691" alt="KnowMeBenchV2 overview: five-task ladder from information extraction to grounded abstention, with per-task diagnostic results" loading="lazy">
+                <img src="assets/figures/craft-channel-floors.png" width="1800" height="775" alt="Bar chart from the paper: how well a frozen text classifier recovers the disease label from each view of the clinical record. Full record 0.998, diagnosis fields removed 0.944, after dictionary scrubbing 0.935, narrative text alone 0.978, field presence alone 0.854, age alone 0.713, label-shuffled control 0.476." loading="lazy">
+              </div>
+              <div class="pub-body">
+                <h3 class="pub-title">The Diagnosis Is Already in the Notes: A Channel-Wise Audit of Diagnostic Shortcuts in Clinical-Text Benchmarks</h3>
+                <p class="pub-authors"><strong>Haocun Ye</strong>, Xinlong Jiang, Yuanyuan Hu, Shubai Chen, Tingyu Wu, Zhenkun Zheng, Caijiao Yi, Teng Zhang, Liuxin Wang, Tong Zhao, Heping Xu, Weiwei Dai, Yiqiang Chen</p>
+                <span class="pub-venue">EMNLP 2026</span>
+                <p class="pub-note">Medical image–text benchmarks often take the clinical note from the same visit, delete the diagnosis and use the rest as context for the image. The rest still gives the diagnosis away. On 5,904 eye-clinic visits, a frozen text encoder with one linear layer predicts the disease from the redacted note at 0.944 macro-AUROC (0.5 is chance; the full note gives 0.998). The clues are spread through the note: the narrative, the drugs and tests ordered, even which fields were filled in. Before crediting a model with reading the image, report how much each part of the note gives away on its own.</p>
+                <div class="pub-links">
+                  <a href="https://aclanthology.org/2026.findings-emnlp.381/" target="_blank" rel="noopener noreferrer">[Paper]</a>
+                  <a href="https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes" target="_blank" rel="noopener noreferrer">[Code]</a>
+                  <a href="blog/posts/2026-08-28-the-diagnosis-is-already-in-the-notes.html">[Blog]</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="pub-item reveal">
+              <div class="pub-thumb">
+                <img src="assets/images/pub-knowmebenchv2.jpg" width="1600" height="691" alt="KnowMeBenchV2 overview: a task ladder from information extraction to cross-episode synthesis and grounded abstention, with per-task results" loading="lazy">
               </div>
               <div class="pub-body">
                 <h3 class="pub-title">KnowMeBenchV2: Evidence-Grounded Person-Centric Long-Video Understanding</h3>
                 <p class="pub-authors">Tingyu Wu, Guangyu Cao, Qizhen Lan, Zhisheng Chen, Ziyan Weng, Bingkun Zhu, Miao Su, Chenglong Li, Zhengwei Xie, Huacan Wang, Sen Hu, <strong>Haocun Ye</strong>, Nan An, Zaoqu Liu, Ronghao Chen</p>
-                <span class="pub-venue">EMNLP 2026</span>
-                <p class="pub-note">An evaluation-only benchmark for evidence-grounded, person-centric long-video understanding.</p>
+                <span class="pub-venue">EMNLP 2026 · Oral</span>
+                <p class="pub-note">A benchmark that asks questions about one person across many episodes of their video blog. A system has to put events in order across episodes, describe what the person is like, and say it can’t answer when the videos don’t show it.</p>
                 <div class="pub-links">
                   <details class="pub-bib">
                     <summary>[BibTeX]</summary>
-                    <pre>@inproceedings{knowmebenchv2_2026,
+                    <pre>@inproceedings{wu2026knowmebenchv2,
   title     = {KnowMeBenchV2: Evidence-Grounded Person-Centric
                Long-Video Understanding},
   author    = {Wu, Tingyu and Cao, Guangyu and Lan, Qizhen and Chen, Zhisheng
@@ -251,7 +270,7 @@
                and Xie, Zhengwei and Wang, Huacan and Hu, Sen and Ye, Haocun
                and An, Nan and Liu, Zaoqu and Chen, Ronghao},
   booktitle = {Proceedings of the 2026 Conference on Empirical Methods
-               in Natural Language Processing (EMNLP 2026)},
+               in Natural Language Processing},
   year      = {2026}
 }</pre>
                   </details>
@@ -263,13 +282,13 @@
           <li>
             <article class="pub-item reveal">
               <div class="pub-thumb">
-                <img src="assets/images/versafusion-teaser.jpg" width="1600" height="524" alt="VersaFusion editing examples across seven tasks, from canvas extension and drag editing to style transfer and face synthesis" loading="lazy">
+                <img src="assets/images/versafusion-teaser.jpg" width="1600" height="524" alt="VersaFusion editing examples from the paper: source images on top and edited results below, for canvas extension, drag editing, object moving, resizing, style transfer, face editing and adding an object from a reference image" loading="lazy">
               </div>
               <div class="pub-body">
                 <h3 class="pub-title">VersaFusion: A Versatile Diffusion-Based Framework for Fine-Grained Image Editing and Enhancement</h3>
                 <p class="pub-authors"><strong>Haocun Ye</strong>, Xinlong Jiang, Chenlong Gao, Bingyu Wang, Wuliang Huang, Yiqiang Chen</p>
                 <span class="pub-venue">AAAI 2025</span>
-                <p class="pub-note">A tuning-free dual-branch framework for fine-grained editing: a guidance branch reconstructs the source and stores its self-attention K/V, a generation branch edits under feature-correspondence guidance and masks, with proximal negative-prompt inversion in place of null-text optimization. One set of weights covers outpainting, resizing, style transfer, drag and face editing. AAAI 39(9), 9445&ndash;9453.</p>
+                <p class="pub-note">A diffusion-based image editor for dragging and moving objects, extending the canvas, resizing, style transfer and face editing, with one model and no fine-tuning per image. Getting an image ready for a drag edit takes 5.2 seconds, against 63.6 for DragDiffusion.</p>
                 <div class="pub-links">
                   <a href="https://ojs.aaai.org/index.php/AAAI/article/view/33023" target="_blank" rel="noopener noreferrer">[Paper]</a>
                   <a href="https://doi.org/10.1609/aaai.v39i9.33023" target="_blank" rel="noopener noreferrer">[DOI]</a>
@@ -296,7 +315,7 @@
           </li>
         </ol>
 
-        <p class="pub-patent reveal"><span class="pub-venue">Patent · Granted</span> <em>A Training Method for Large Models in Ophthalmology</em> — invention patent behind the ophthalmology LLM training pipeline.</p>
+        <p class="pub-patent reveal"><span class="pub-venue">Patent · Granted</span> Chinese invention patent: <em>A training method for large models in ophthalmology</em>, from the ophthalmology LLM project below.</p>
       </div>
     </section>
 
@@ -305,81 +324,112 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-label"><span class="section-no">03</span><span class="section-eyebrow">Projects</span></p>
-          <h2 class="section-title">Things I&rsquo;ve built</h2>
+          <h2 class="section-title">Things I’ve built</h2>
         </header>
 
         <div class="project-list">
           <article class="project-row reveal">
             <div class="project-media">
-              <img src="assets/images/project-learning-without-looking.png" width="1280" height="720" alt="Learning Without Looking project cover" loading="lazy">
+              <figure class="pfig" aria-label="The five steps of the data pipeline, and the number of training images in each imaging modality">
+                <p class="pfig-title">Pipeline</p>
+                <ol class="pfig-steps">
+                  <li><strong>Parse</strong><span>visit records out of the XML</span></li>
+                  <li><strong>De-identify</strong><span>crop screen text, hash IDs</span></li>
+                  <li><strong>Sort</strong><span>into 12 imaging modalities</span></li>
+                  <li><strong>Check</strong><span>quality; every drop logged</span></li>
+                  <li><strong>Link</strong><span>each image to its visit record</span></li>
+                </ol>
+                <p class="pfig-title">Version 1.0 training set: 104,007 images</p>
+                <ul class="pfig-bars" style="--max: 34608">
+                  <li style="--v: 34608"><span class="pfig-label">Ultra-widefield fundus</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">34,608</span></li>
+                  <li style="--v: 16935"><span class="pfig-label">Infrared fundus</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">16,935</span></li>
+                  <li style="--v: 16009"><span class="pfig-label">OCT</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">16,009</span></li>
+                  <li style="--v: 10724"><span class="pfig-label">Fluorescein angiography</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">10,724</span></li>
+                  <li style="--v: 8898"><span class="pfig-label">Slit lamp</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">8,898</span></li>
+                  <li style="--v: 6983"><span class="pfig-label">Ocular ultrasound</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">6,983</span></li>
+                  <li style="--v: 3562"><span class="pfig-label">UBM</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">3,562</span></li>
+                  <li style="--v: 3183"><span class="pfig-label">ICG angiography</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">3,183</span></li>
+                  <li style="--v: 1781"><span class="pfig-label">Color fundus</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">1,781</span></li>
+                  <li style="--v: 1324"><span class="pfig-label">Three other types</span><span class="pfig-track"><span class="pfig-bar"></span></span><span class="pfig-val">1,324</span></li>
+                </ul>
+              </figure>
             </div>
             <div class="project-content">
-              <span class="project-index">01 / 04</span>
-              <h3>Learning Without Looking · FlipTrack</h3>
-              <p class="project-desc">Is RLVR teaching the model to see, or to take the test? Training Qwen2.5-VL with GRPO under four visual conditions — real image, caption, text-only, gray placeholder — and testing each with and without images separates where the gains come from. FlipTrack, a counterfactual benchmark of paired images whose answers must flip, scores text-prior-only strategies at zero by construction. The pattern: benchmark scores can rise while the model&rsquo;s reliance on the image quietly degrades.</p>
+              <span class="project-index">01 / 03</span>
+              <h3>Eye-imaging dataset, version 1.0</h3>
+              <p class="project-meta">2026 · with Aier Eye Hospital Group</p>
+              <p class="project-desc">Hospital exports aren’t ready for training. Visit records come out as XML, with the doctor’s notes buried in layout tags, and images from different devices carry screen overlays and patient details. I rebuilt the pipeline in five steps: parse the records, strip identifying information, sort images by modality, check quality, and link each image to the record of the same visit. Every dropped image has a logged reason. Version 1.0 has 104,007 de-identified training images from 4,132 patients in 12 modalities, and 45,470 of them are matched to their visit record. A hand check of 1,258 images found no identifying information left. The data stay under controlled access, so none of them appear here.</p>
               <ul class="project-tags">
-                <li>RLVR</li>
-                <li>GRPO</li>
-                <li>Qwen2.5-VL</li>
-                <li>Benchmark design</li>
+                <li>Data pipelines</li>
+                <li>De-identification</li>
+                <li>Medical imaging</li>
               </ul>
             </div>
           </article>
 
           <article class="project-row reveal">
             <div class="project-media">
-              <img src="assets/images/project-craft.png" width="1280" height="720" alt="CRAFT project cover" loading="lazy">
+              <figure class="pfig" aria-label="How the training data were built, and the judge scores before and after fine-tuning">
+                <p class="pfig-title">Training data and model</p>
+                <ul class="pfig-recipe">
+                  <li><span class="pfig-from">11 open medical QA datasets</span><span class="pfig-arrow" aria-hidden="true">→</span><span class="pfig-to"><strong>611,505</strong> eye-related items, picked by a Qwen filter</span></li>
+                  <li><span class="pfig-from">212 ophthalmology textbooks</span><span class="pfig-arrow" aria-hidden="true">→</span><span class="pfig-to"><strong>207,876</strong> question–answer pairs, written by an LLM after OCR</span></li>
+                  <li><span class="pfig-from">LLM paraphrasing</span><span class="pfig-arrow" aria-hidden="true">→</span><span class="pfig-to"><strong>9,005,048</strong> instructions in all</span></li>
+                  <li><span class="pfig-from">Full fine-tuning</span><span class="pfig-arrow" aria-hidden="true">→</span><span class="pfig-to"><strong>Qwen2.5-14B</strong> on 16 A800 GPUs, DeepSpeed ZeRO-3</span></li>
+                </ul>
+                <p class="pfig-title">LLM-judge score, 0 to 5, on 2,000 test questions</p>
+                <ul class="pfig-pairs" style="--max: 5">
+                  <li><span class="pfig-label">Medical accuracy</span><span class="pfig-track"><span class="pfig-bar is-before" style="--v: 3.15"></span><span class="pfig-bar" style="--v: 4.22"></span></span><span class="pfig-val">3.15 → 4.22</span></li>
+                  <li><span class="pfig-label">Completeness</span><span class="pfig-track"><span class="pfig-bar is-before" style="--v: 2.6"></span><span class="pfig-bar" style="--v: 3.93"></span></span><span class="pfig-val">2.60 → 3.93</span></li>
+                  <li><span class="pfig-label">Clinical usefulness</span><span class="pfig-track"><span class="pfig-bar is-before" style="--v: 2.5"></span><span class="pfig-bar" style="--v: 3.93"></span></span><span class="pfig-val">2.50 → 3.93</span></li>
+                  <li><span class="pfig-label">Professional wording</span><span class="pfig-track"><span class="pfig-bar is-before" style="--v: 2.26"></span><span class="pfig-bar" style="--v: 4.18"></span></span><span class="pfig-val">2.26 → 4.18</span></li>
+                </ul>
+                <p class="pfig-legend"><span class="pfig-key is-before" aria-hidden="true"></span>base model <span class="pfig-key" aria-hidden="true"></span>after fine-tuning</p>
+              </figure>
             </div>
             <div class="project-content">
-              <span class="project-index">02 / 04</span>
-              <h3>CRAFT — The Diagnosis Is Already in the Notes</h3>
-              <p class="project-desc">Does image&ndash;text fusion actually use the image? On 5,904 real visits across Aier Eye Hospital sites, a deliberately weak probe — frozen encoder, one linear head — still recovers the diagnosis from diagnosis-redacted records at 0.944 macro-AUROC; even a view keeping only which fields were filled in reaches 0.854, because which exams were ordered is itself a clue. CRAFT packages this as a portable audit: report each channel&rsquo;s shortcut floor before claiming a fusion gain. I led the trustworthy-evaluation work; the code is open-source and is becoming a pre-release dataset check.</p>
+              <span class="project-index">02 / 03</span>
+              <h3>An ophthalmology LLM</h3>
+              <p class="project-meta">2025 · team project</p>
+              <p class="project-desc">Open medical QA data say little about eyes, so we built the training set first. A Qwen model picked out 611,505 eye-related items from 11 open medical QA datasets, and an LLM wrote 207,876 question–answer pairs from 212 ophthalmology textbooks. Paraphrasing brought the total to 9.0 million instructions. We then fine-tuned all the weights of Qwen2.5-14B on 16 A800 GPUs with DeepSpeed ZeRO-3. On 2,000 test questions, an LLM judge scored the answers from 0 to 5 on four criteria, and the average rose from 2.6 to 4.1. I was a core member and worked on the final training and evaluation. The method is covered by a granted invention patent.</p>
               <ul class="project-tags">
-                <li>Clinical NLP</li>
-                <li>Shortcut learning</li>
-                <li>Benchmark audit</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes" target="_blank" rel="noopener noreferrer">Code &rarr;</a>
-                <a href="blog/posts/2026-08-28-the-diagnosis-is-already-in-the-notes.html">Blog post &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row reveal">
-            <div class="project-media">
-              <img src="assets/images/project-ophthalmology-llm.png" width="1280" height="720" alt="Ophthalmology LLM training pipeline cover" loading="lazy">
-            </div>
-            <div class="project-content">
-              <span class="project-index">03 / 04</span>
-              <h3>Ophthalmology LLM Training Pipeline</h3>
-              <p class="project-desc">General-purpose LLMs answer ophthalmic questions vaguely, and public ophthalmic QA corpora are scarce — so this industry project built the corpus first: 610k items filtered from 11 open medical QA sets, 208k QA pairs generated from 212 OCR&rsquo;d textbooks, paraphrase-augmented to 9.0M instructions. Then full-parameter SFT of Qwen2.5-14B on 2&nbsp;&times;&nbsp;8 A800s (DeepSpeed ZeRO-3, bf16, global batch 1024, RDMA / NCCL). A four-dimension LLM-judge score — medical accuracy, completeness, clinical usefulness, professionalism — rose from 2.6 to 4.1; the method was granted an invention patent. I was a core member and took the project through its final wrap-up.</p>
-              <ul class="project-tags">
-                <li>SFT</li>
-                <li>DeepSpeed ZeRO-3</li>
-                <li>Data pipeline</li>
-                <li>Qwen2.5-14B</li>
+                <li>Fine-tuning</li>
+                <li>DeepSpeed</li>
+                <li>Data curation</li>
               </ul>
             </div>
           </article>
 
           <article class="project-row reveal">
             <div class="project-media">
-              <img src="assets/images/versafusion-teaser.jpg" width="1600" height="524" alt="VersaFusion editing examples from the AAAI 2025 paper: seven editing tasks with source inputs and edited outputs" loading="lazy">
+              <figure class="pfig" aria-label="How the agent is built: it learns from replays, a reward and a driving simulator, and decides on two levels, strategy and tactics">
+                <div class="pfig-agent">
+                  <div class="pfig-inputs">
+                    <p class="pfig-title">Learns from</p>
+                    <p class="pfig-card"><strong>126,000 replays</strong><span>of strong players, used to pre-train values</span></p>
+                    <p class="pfig-card"><strong>A reward</strong><span>from the game’s own credit for damage, spotting and assists</span></p>
+                    <p class="pfig-card"><strong>A driving simulator</strong><span>real map terrain and fitted vehicle physics, 61,000 steps per second on one core</span></p>
+                  </div>
+                  <span class="pfig-join" aria-hidden="true">→</span>
+                  <div class="pfig-policy">
+                    <p class="pfig-title">The agent</p>
+                    <div class="pfig-layer"><strong>Strategy</strong><span>where to go; attack or hold</span></div>
+                    <span class="pfig-down" aria-hidden="true">↓</span>
+                    <div class="pfig-layer"><strong>Tactics</strong><span>drive, pick a target, fire</span></div>
+                  </div>
+                </div>
+              </figure>
             </div>
             <div class="project-content">
-              <span class="project-index">04 / 04</span>
-              <h3>VersaFusion: Tuning-Free Fine-Grained Image Editing</h3>
-              <p class="project-desc">Text-to-image models generate well but edit poorly: text instructions miss their target, and drag-style methods either inherit GAN backbones or fine-tune per image. VersaFusion&rsquo;s dual branches edit with no tuning at all — 5.23&nbsp;s preparation versus 63.56&nbsp;s for DragDiffusion, with the best point-alignment error and FID among general-purpose methods — and one set of weights covers outpainting, resizing, style transfer, drag and face editing. (AAAI 2025)</p>
+              <span class="project-index">03 / 03</span>
+              <h3>A World of Tanks agent</h3>
+              <p class="project-meta">2026 · side project, in progress</p>
+              <p class="project-desc">World of Tanks is a 15-versus-15 online tank game, and I’m building an agent that plays it. The agent decides on two levels: a strategy layer picks where to go and whether to attack or hold, and a tactics layer drives, picks targets and fires. It starts from 126,000 replays of strong players. My first imitation model mostly kept the tank moving the way it already was: when I hid the tank’s own speed, its predicted move shrank from 19.2 m to 3.9 m. So I switched pre-training from copying the next action to learning values, with a reward that follows the game’s own credit for damage, spotting and assists. For driving, I built a simulator from real map terrain and fitted vehicle physics. It runs 61,000 steps per second on one CPU core.</p>
               <ul class="project-tags">
-                <li>Diffusion models</li>
-                <li>Image editing</li>
-                <li>Stable Diffusion</li>
+                <li>Reinforcement learning</li>
+                <li>Game AI</li>
+                <li>Simulation</li>
               </ul>
-              <div class="project-links">
-                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/33023" target="_blank" rel="noopener noreferrer">Paper &rarr;</a>
-                <a href="blog/posts/2025-03-01-versafusion-tuning-free-image-editing.html">Blog post &rarr;</a>
-              </div>
             </div>
           </article>
         </div>
@@ -391,45 +441,50 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-label"><span class="section-no">04</span><span class="section-eyebrow">About</span></p>
-          <h2 class="section-title">Beyond the benchmarks</h2>
+          <h2 class="section-title">About me</h2>
         </header>
 
         <div class="about-grid">
           <div class="about-text reveal">
-            <p class="about-lede">I&rsquo;m Haocun Ye, a PhD student in artificial intelligence at the Institute of Computing Technology, Chinese Academy of Sciences, advised by Prof.&nbsp;Yiqiang Chen.</p>
-            <p>I work on multimodal large models — how they are trained, how they are post-trained with reinforcement learning, and how they should be evaluated. The question that drives most of my work is simple to state and hard to answer: when a benchmark score goes up, did the model actually acquire the ability the benchmark claims to measure?</p>
-            <p>Away from the lab I like experimenting in the kitchen, and I&rsquo;m happiest on days off spent with family, travelling with friends, or around a board-game table — ideally with a dog nearby. In quieter hours I play single-player games (GTA, The Witcher&nbsp;3, Sekiro). I know I have my share of flaws, and I try to keep improving — both in how I work with others and in myself.</p>
+            <p class="about-lede">I’m Haocun Ye, a PhD student in artificial intelligence at the Institute of Computing Technology (ICT), Chinese Academy of Sciences, advised by Prof.&nbsp;Yiqiang Chen.</p>
+            <p>Most of my work asks where a model’s answer comes from. A clinical note can give the diagnosis away, so a medical benchmark can reward reading the note instead of the image. A reward can be earned without looking at the picture, so RL fine-tuning can raise scores without teaching a model to see. I write tests that tell these cases apart and build training data that makes the right evidence necessary. Much of my time also goes into the data itself: turning raw hospital exports into datasets people can train on.</p>
+            <p>Since September 2026 I’ve also been a research intern at Kling AI, Kuaishou, where I work on evaluation for video generation.</p>
+            <p>Away from the lab I like experimenting in the kitchen. I’m happiest on days off with family, travelling with friends, or around a board-game table, ideally with a dog nearby. In quieter hours I play single-player games: GTA, The Witcher&nbsp;3, Sekiro.</p>
           </div>
 
           <div class="reveal">
             <dl class="about-facts">
               <div>
                 <dt>Education</dt>
-                <dd>PhD student (integrated master&rsquo;s&ndash;PhD track), Institute of Computing Technology, Chinese Academy of Sciences · 2023 – 2028 (expected)</dd>
+                <dd>PhD student in artificial intelligence, ICT, Chinese Academy of Sciences (University of Chinese Academy of Sciences), 2023–2028 (expected). Joined on the integrated master’s–PhD track; PhD stage since September 2025.</dd>
               </div>
               <div>
-                <dt>Advisor &amp; lab</dt>
-                <dd>Prof. Yiqiang Chen · Beijing Key Laboratory of Mobile Computing and Pervasive Devices</dd>
+                <dt>Lab</dt>
+                <dd>Beijing Key Laboratory of Mobile Computing and Pervasive Devices, ICT</dd>
               </div>
               <div>
-                <dt>Award</dt>
-                <dd>ICT Outstanding Master&rsquo;s Student Award, 2025</dd>
+                <dt>Experience</dt>
+                <dd>Research intern, Kling AI, Kuaishou · Sep 2026 – now. I build evaluation for performance transfer, where the person in a reference photo acts out a driving video. The benchmark scores how closely the result follows the driving performance, frame by frame and in the timing of blinks, gaze shifts and expression changes, and checks that the reference person and scene are kept.</dd>
               </div>
               <div>
-                <dt>Languages &amp; tools</dt>
-                <dd>Python · C++ · Linux / Git · PyTorch · DeepSpeed · Transformers / Diffusers</dd>
+                <dt>Honors</dt>
+                <dd>BYD Scholarship, University of Chinese Academy of Sciences, 2026 (one of four recipients at ICT)<br>ICT Outstanding Master’s Student Scholarship, 2024</dd>
               </div>
               <div>
-                <dt>Training &amp; post-training</dt>
-                <dd>Full-parameter / LoRA SFT · multi-node multi-GPU training (ZeRO-3, NCCL) · multimodal RLVR (GRPO / EasyR1) · diffusion inversion &amp; editing</dd>
+                <dt>Service</dt>
+                <dd>Reviewer, ICLR 2027</dd>
               </div>
               <div>
-                <dt>Data &amp; evaluation</dt>
-                <dd>LLM-driven data filtering / cleaning / synthesis · benchmark construction &amp; trustworthy evaluation (counterfactual, shortcut &amp; leakage audits) · LLM-as-judge</dd>
+                <dt>Methods</dt>
+                <dd>RLVR with GRPO · full-parameter and LoRA fine-tuning · multi-node training · data pipelines · benchmark design and shortcut audits</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>Python · PyTorch · Transformers · Diffusers · DeepSpeed · EasyR1 · vLLM</dd>
               </div>
               <div>
                 <dt>Models</dt>
-                <dd>Qwen3.5 / Qwen2.5 series (incl. VL) · InternVL3 · Gemma-3 · Stable Diffusion</dd>
+                <dd>Qwen2.5-VL · Qwen3.5 · InternVL3 · Gemma-3 · Stable Diffusion</dd>
               </div>
             </dl>
           </div>
@@ -446,7 +501,7 @@
         </header>
 
         <div class="reveal">
-          <p class="contact-lede">Open to research collaboration and conversations about multimodal models, post-training, and evaluation. Email is the fastest way to reach me.</p>
+          <p class="contact-lede">Email is the fastest way to reach me, whether it’s about a paper, a collaboration or an internship.</p>
 
           <div class="contact-email">
             <span class="email-text">despair_eyes@qq.com</span>

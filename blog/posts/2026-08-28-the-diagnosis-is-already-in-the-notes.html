@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Diagnosis Is Already in the Notes — Haocun Ye</title>
-  <meta name="description" content="Why deleting the diagnosis field from a clinical record does not make it neutral context — and a small audit protocol (CRAFT) that measures how much still leaks.">
+  <title>The Diagnosis Is Already in the Notes · Haocun Ye</title>
+  <meta name="description" content="Deleting the diagnosis from a clinical note doesn't make the rest neutral. How much each part of the note still gives away, and CRAFT, the audit we propose.">
   <link rel="canonical" href="https://haocunye.site/blog/posts/2026-08-28-the-diagnosis-is-already-in-the-notes.html">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf6ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171511">
 
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Haocun Ye">
   <meta property="og:title" content="The Diagnosis Is Already in the Notes">
-  <meta property="og:description" content="Why deleting the diagnosis field from a clinical record does not make it neutral context — and CRAFT, an audit protocol that measures how much still leaks.">
+  <meta property="og:description" content="Deleting the diagnosis from a clinical note doesn't make the rest neutral. How much each part of the note still gives away, and CRAFT, the audit we propose.">
   <meta property="og:url" content="https://haocunye.site/blog/posts/2026-08-28-the-diagnosis-is-already-in-the-notes.html">
-  <meta property="og:image" content="https://haocunye.site/assets/images/project-craft.png">
+  <meta property="og:image" content="https://haocunye.site/assets/figures/craft-channel-floors.png">
+  <meta property="article:published_time" content="2026-08-28">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -90,38 +93,43 @@
         </header>
 
         <div class="post-body">
-          <p>Most medical multimodal benchmarks are assembled with a reasonable-looking recipe. Take a diagnostic image — a fundus photograph, an OCT scan — pair it with the clinical record from the same visit, delete the field that states the diagnosis, and treat what remains as <em>auxiliary context</em> for the image. A model that does better with the text than without it is then credited with cross-modal reasoning: it combined what it saw with what it read.</p>
+          <p>Many medical image–text benchmarks are built the same way. Take a diagnostic image, say a fundus photo or an OCT scan, pair it with the clinical record from the same visit, delete the field that states the diagnosis, and give the rest to the model as context. If the model does better with that text than without it, the gain is credited to combining what it saw with what it read.</p>
 
-          <p>Our EMNLP 2026 paper, <a href="https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes" target="_blank" rel="noopener noreferrer"><em>The Diagnosis Is Already in the Notes</em></a>, makes a simple point about that recipe: the &ldquo;auxiliary&rdquo; text is not neutral. On 5,904 ophthalmic visits spanning eight disease cohorts, a frozen text encoder with a single linear layer on top recovers the disease label from the <strong>diagnosis-redacted</strong> record at <strong>0.944 macro-AUROC</strong>. The unredacted record gives 0.998. The most aggressive dictionary scrub we tried — removing every disease mention we could enumerate — closes less than one further percentage point.</p>
+          <p>Our EMNLP 2026 paper, <a href="https://aclanthology.org/2026.findings-emnlp.381/" target="_blank" rel="noopener noreferrer"><em>The Diagnosis Is Already in the Notes</em></a>, tests the assumption behind that recipe: that the redacted text no longer gives the diagnosis away. It does. On 5,904 eye-clinic visits from eight cohorts, a frozen text encoder with one linear layer on top predicts the cohort label from the <strong>redacted</strong> record at <strong>0.944 macro-AUROC</strong>, where 0.5 is chance and 1.0 is perfect. With the diagnosis left in, it reaches 0.998. Scrubbing every disease term we could list on top of that only brings it down to 0.935.</p>
 
-          <h2>Why the signal survives redaction</h2>
+          <h2>Where the diagnosis hides</h2>
 
-          <p>A clinical record is not a pre-diagnostic observation sheet. It is written <em>during</em> the diagnostic process, by a clinician who already has a hypothesis, and every part of it carries fingerprints of that hypothesis. We split the record into channels and measured each one on its own:</p>
+          <p>A clinical record is written while the doctor is working out the diagnosis, so the diagnosis shapes all of it. We split each record into channels and tested each channel on its own:</p>
 
           <ul>
-            <li><strong>Narrative text</strong> (chief complaint, history, findings) alone reaches 0.978. Clinicians describe what they are looking for.</li>
-            <li><strong>Physician decisions</strong> — which exams were ordered, which treatments were prescribed — predict the disease independently of any description.</li>
-            <li><strong>Field presence</strong> is the surprising one. Take a view that erases <em>every value</em> and exposes only which fields were populated. It still reaches <strong>0.854</strong>. A patient suspected of retinal vein occlusion gets a fluorescein angiography order; a dry-eye patient does not. The schema of the record is itself a diagnostic trace.</li>
+            <li><strong>The narrative</strong> (complaint, history, findings) reaches 0.978 by itself. Doctors write down what they are looking for.</li>
+            <li><strong>The doctor’s orders</strong>, meaning which drugs, tests, treatments and surgeries were ordered, reach 0.832 with no narrative at all. A suspected retinal vein occlusion usually gets an angiogram; dry eye does not.</li>
+            <li><strong>Which fields were filled in</strong> surprised us most. Erase every value and keep only whether each field is present: logistic regression on that pattern still reaches 0.854.</li>
           </ul>
 
-          <p>Word-level scrubbing cannot touch the last two channels, which is why &ldquo;we removed the diagnosis field&rdquo; is not the same as &ldquo;the text is diagnostically neutral&rdquo;.</p>
+          <p>Scrubbing words can’t touch the last two. Deleting the diagnosis field leaves the rest of the record far from neutral.</p>
 
-          <h2>CRAFT: measure the floor before you claim the gain</h2>
+          <h2>CRAFT: a floor to compare against</h2>
 
-          <p>We packaged the analysis as <strong>CRAFT — Channel-wise Redaction And Floor Test</strong>. It takes a dataset and a label, renders each record into a ladder of increasingly aggressive redaction levels and into channel-isolated views, and reports how recoverable the label is from each view using a deliberately weak probe (a frozen encoder plus a linear head, three seeds). Using a weak probe is the point: if <em>that</em> can recover the label, the information is explicit, not something a clever model had to infer. The channel rankings reproduce when the encoder is swapped for Qwen3.5-9B.</p>
+          <p>We turned the analysis into a protocol called <strong>CRAFT</strong> (Channel-wise Redaction And Floor Test). It renders each record into a ladder of stronger and stronger redactions and into single-channel views. Then it measures how well a deliberately simple classifier, a frozen encoder plus one linear layer over three seeds, recovers the label from each view. A simple classifier makes the test strict: if it can find the label, the information is sitting in plain sight. The ranking of the channels holds when we swap in a much larger encoder, Qwen3.5-9B.</p>
 
           <figure>
-            <img src="../../assets/figures/craft-overview.png" width="1440" height="621" alt="Overview of the CRAFT audit protocol: a clinical record is rendered into redaction levels and channel-isolated views, each probed for label recoverability" loading="lazy">
-            <figcaption>CRAFT renders each record into redacted and channel-isolated views, then reports each view&rsquo;s label recoverability — its shortcut floor. (Figure 1 of the paper.)</figcaption>
+            <img src="../../assets/figures/craft-overview.png" width="1440" height="621" alt="Figure 1 of the paper: the diagnostic process leaves traces across the clinical record; CRAFT renders each record into redacted and single-channel views and reports a shortcut floor for each" loading="lazy">
+            <figcaption>Figure 1 of the paper. Each record is rendered into redacted and single-channel views, and each view gets a score: its shortcut floor.</figcaption>
           </figure>
 
-          <p>The output is a set of <em>shortcut floors</em>: how well a text-only model does on each view before any image is involved. Our recommendation is procedural rather than clever — <strong>report those floors alongside any clinical-text or image&ndash;text fusion result</strong>. A fusion model that beats the image-only baseline by five points has not demonstrated cross-modal reasoning if the text branch alone sits at 0.94.</p>
+          <p>Each view’s score is a floor: what the text gives away before any image is involved. Our recommendation is simple. Report these floors next to any clinical-text or image–text result. If the text alone scores 0.94, a fusion model that beats an image-only baseline by five points has not shown that it reads the image.</p>
 
-          <h2>What this does and does not say</h2>
+          <figure>
+            <img src="../../assets/figures/craft-channel-floors.png" width="1800" height="775" alt="Bar chart from the paper: macro-AUROC for each view of the record. Full record 0.998, diagnosis fields removed 0.944, dictionary-scrubbed 0.935, narrative only 0.978, physician decisions 0.832, field presence 0.854 with logistic regression, age only 0.713, label-shuffled control 0.476." loading="lazy">
+            <figcaption>Figure 2 of the paper: the floor of every view. The dashed line marks the record with its diagnosis fields removed (0.944).</figcaption>
+          </figure>
 
-          <p>The absolute numbers belong to one health system, one electronic-record system and one family of documentation templates; what transfers is the protocol and the failure mode it exposes. The labels are retrospective cohort assignments, not independently adjudicated diagnoses, so we talk about <em>label recoverability</em>, not diagnostic correctness. And the paper is an auditing instrument for the text branch, not evidence about image&ndash;text fusion itself — it tells you what a fusion gain must be measured against.</p>
+          <h2>Limits</h2>
 
-          <p>We are turning CRAFT into a leakage-audit module for the data-governance platform in our lab, so that a dataset gets audited before it is released rather than after someone has trained on it. The code, redaction-level specifications, de-identified example records and per-seed results are on <a href="https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+          <p>The numbers come from one hospital network and one record system. What should carry over is the protocol and the failure it exposes. The labels are cohort assignments made by the hospital network, not diagnoses re-checked for this study, so we talk about how recoverable the label is rather than about diagnostic accuracy. And CRAFT only audits the text side. It tells you what a fusion gain has to beat; on its own it says nothing about fusion models.</p>
+
+          <p>The code, the view definitions and the per-seed results are on <a href="https://github.com/yhc98002-bit/The-Diagnosis-Is-Already-in-the-Notes" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
         </div>
       </article>
 

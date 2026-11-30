@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VersaFusion: Fine-Grained Image Editing Without Fine-Tuning — Haocun Ye</title>
-  <meta name="description" content="A dual-branch framework on top of a pre-trained Stable Diffusion model that edits one thing while leaving everything else alone — no per-image fine-tuning, no new modules.">
+  <title>VersaFusion: Image Editing Without Per-Image Fine-Tuning · Haocun Ye</title>
+  <meta name="description" content="How VersaFusion, our AAAI 2025 paper, edits real photos with a pretrained Stable Diffusion model and no fine-tuning per image.">
   <link rel="canonical" href="https://haocunye.site/blog/posts/2025-03-01-versafusion-tuning-free-image-editing.html">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf6ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171511">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="VersaFusion: Fine-Grained Image Editing Without Fine-Tuning">
-  <meta property="og:description" content="A dual-branch framework on top of a pre-trained Stable Diffusion model that edits one thing while leaving everything else alone.">
+  <meta property="og:site_name" content="Haocun Ye">
+  <meta property="og:title" content="VersaFusion: Image Editing Without Per-Image Fine-Tuning">
+  <meta property="og:description" content="How VersaFusion, our AAAI 2025 paper, edits real photos with a pretrained Stable Diffusion model and no fine-tuning per image.">
   <meta property="og:url" content="https://haocunye.site/blog/posts/2025-03-01-versafusion-tuning-free-image-editing.html">
   <meta property="og:image" content="https://haocunye.site/assets/images/versafusion-teaser.jpg">
+  <meta property="article:published_time" content="2026-08-27">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -79,8 +82,8 @@
 
       <article>
         <header class="post-header">
-          <h1>VersaFusion: Fine-Grained Image Editing Without Fine-Tuning</h1>
-          <p class="post-meta"><time datetime="2025-03-01">March 1, 2025</time></p>
+          <h1>VersaFusion: Image Editing Without Per-Image Fine-Tuning</h1>
+          <p class="post-meta"><time datetime="2026-08-27">August 27, 2026</time></p>
           <ul class="post-tags">
             <li>Diffusion models</li>
             <li>Image editing</li>
@@ -89,40 +92,38 @@
         </header>
 
         <div class="post-body">
-          <p>Text-to-image diffusion models are remarkable at <em>generating</em> images and surprisingly awkward at <em>editing</em> them. Ask for a small change — move the object, extend the canvas, restyle the subject — and the model happily re-imagines the background, the texture and the identity of the subject along with it. Drag-style editors built on GANs or diffusion models fix some of this, but the strongest of them need per-image fine-tuning that takes a minute before you can touch anything.</p>
+          <p>Text-to-image diffusion models are good at making new images, but editing a real photo with them is hard. Ask for a small change, such as moving an object, extending the canvas or restyling the subject, and the model tends to change the background, the textures and the subject’s identity along with it. Drag-based editors fix part of this, but the strongest diffusion versions fine-tune on every image before you can make an edit.</p>
 
-          <p><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33023" target="_blank" rel="noopener noreferrer">VersaFusion</a> (AAAI 2025) is our attempt at fine-grained, pixel-level editing that needs <strong>no fine-tuning and no new modules</strong>. Everything is built from the correspondences that already exist inside a pre-trained Stable Diffusion model.</p>
+          <p><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33023" target="_blank" rel="noopener noreferrer">VersaFusion</a>, our AAAI 2025 paper, edits with a pretrained Stable Diffusion model and no fine-tuning per image.</p>
 
-          <h2>Two branches and a memory bank</h2>
+          <h2>How it works</h2>
 
-          <p>The pipeline has three stages.</p>
-
-          <p><strong>1. Inversion.</strong> The source image (and a reference image, if one is provided) is mapped back to a noise latent with an improved DDIM-style inversion we call <em>proximal negative-prompt inversion</em> (PNI). Null-text inversion is accurate but slow, because it optimizes an embedding at every timestep; plain negative-prompt inversion is fast but leaves artifacts. PNI keeps the fast, training-free form and adds a proximal regularization that pulls the reconstruction back toward the source, which removes most of the artifacts. In practice inversion drops from roughly two minutes to a few seconds.</p>
+          <p><strong>1. Inversion.</strong> First the source image is mapped back to the noise it could have come from. Plain DDIM inversion is fast but drifts, so edits pick up artifacts. Null-text inversion is accurate but optimizes at every step, which is slow. We use proximal negative-prompt inversion (PNI): it keeps the fast form and adds a correction that pulls the reconstruction back toward the source in the regions that should stay unchanged.</p>
 
           <figure>
-            <img src="../../assets/figures/pni-inversion-comparison.jpg" width="1280" height="302" alt="Comparison of inversion methods on the same image: input, null-text inversion, negative-prompt inversion, and PNI" loading="lazy">
-            <figcaption>Left to right: input · null-text inversion · negative-prompt inversion · PNI (ours).</figcaption>
+            <img src="../../assets/figures/versafusion-inversion-times.jpg" width="1533" height="560" alt="Figure 7 of the paper: the same drag edit on a lion after DDIM inversion (5.23 seconds), null-text inversion (227 seconds) and proximal negative-prompt inversion (12 seconds)" loading="lazy">
+            <figcaption>Figure 7 of the paper. DDIM inversion is fastest but leaves artifacts (arrow). PNI keeps the detail in 12 seconds, against 227 for null-text inversion.</figcaption>
           </figure>
 
-          <p><strong>2. Dual-branch generation.</strong> A <em>guidance branch</em> denoises the inverted latent back into the source image. While it does so, it stores the self-attention keys and values and the intermediate features of every timestep in a memory bank. A <em>generation branch</em> runs in parallel and performs the actual edit. Two kinds of cross-branch interaction keep the edit faithful: <strong>KV replacement</strong> injects the source&rsquo;s keys/values into the generation branch&rsquo;s self-attention so appearance and background are preserved, and <strong>classifier guidance</strong> built on feature correspondence turns &ldquo;move this here&rdquo; into a gradient on the latent. Masks restrict where the edit is allowed to happen.</p>
+          <p><strong>2. Two branches.</strong> A guidance branch rebuilds the source image while a generation branch makes the edit, and both run on the same denoising network. The keys and values from the guidance branch’s self-attention are copied into the generation branch (KV replacement), which keeps the appearance and the background. Guidance built from feature correspondence turns “move this here” into a direction for the latent, and masks limit where changes can happen.</p>
 
           <figure>
-            <img src="../../assets/figures/versafusion-architecture.png" width="1440" height="637" alt="VersaFusion dual-branch architecture: guidance branch with memory bank feeding KV replacement and classifier guidance into the generation branch" loading="lazy">
-            <figcaption>The dual-branch design: the guidance branch reconstructs the source and fills a memory bank; the generation branch edits under KV replacement and feature-correspondence guidance.</figcaption>
+            <img src="../../assets/figures/versafusion-architecture.png" width="1440" height="637" alt="Figure 3 of the paper: the guidance branch rebuilds the original image; the generation branch edits it, receiving keys and values from the guidance branch and guidance from feature correspondence; an image-prompt encoder and a text encoder supply the prompts" loading="lazy">
+            <figcaption>Figure 3 of the paper. The guidance branch (top) rebuilds the source; the generation branch (bottom) edits under KV replacement and feature-correspondence guidance.</figcaption>
           </figure>
 
-          <p><strong>3. Prompts from images, not just text.</strong> An image-prompt encoder inspired by IP-Adapter lets a reference image drive the edit — a croissant&rsquo;s texture, a face&rsquo;s identity — trained jointly with and without the image so that either can be dropped at inference.</p>
+          <p><strong>3. Image prompts.</strong> A small image-prompt encoder in the style of IP-Adapter lets a reference image steer the edit along with the text prompt. It is trained once, with Stable Diffusion and CLIP frozen, so nothing is tuned for a particular image.</p>
 
-          <h2>One set of weights, many tasks</h2>
+          <h2>What it can do</h2>
 
-          <p>Because none of this touches the diffusion model&rsquo;s weights, switching tasks means changing the inputs, not retraining: the same machinery supports attribute editing, canvas extension, detail-preserving resizing, style transfer, face synthesis and click-and-drag object relocation. On the standard drag-editing comparison the framework prepares an image in 5.23&nbsp;s (DragDiffusion needs 63.56&nbsp;s for its per-image LoRA), with feature-alignment error 11.45 versus 16.99 and an FID of 32.98, better than DragonDiffusion.</p>
+          <p>The same model handles canvas extension, drag editing, moving objects, resizing without losing detail, style transfer, face editing and adding an object from a reference image. For a drag edit on a 512&nbsp;×&nbsp;512 image, getting ready takes 5.23 seconds, against 63.56 for DragDiffusion, which fine-tunes a LoRA on every image. On face editing it also has the best FID of the methods we compared (32.98).</p>
 
           <figure>
-            <img src="../../assets/images/versafusion-teaser.jpg" width="1600" height="524" alt="Seven editing tasks handled by one framework: source inputs on top, edited outputs below" loading="lazy">
-            <figcaption>Seven editing tasks, one framework — source inputs (top) and edited outputs (bottom). (Figure 1 of the paper.)</figcaption>
+            <img src="../../assets/images/versafusion-teaser.jpg" width="1600" height="524" alt="Figure 1 of the paper: source images on top and edited results below, for seven editing tasks" loading="lazy">
+            <figcaption>Figure 1 of the paper: source images on top, edits below, for seven tasks.</figcaption>
           </figure>
 
-          <p>If you want the details, the paper is <a href="https://doi.org/10.1609/aaai.v39i9.33023" target="_blank" rel="noopener noreferrer">here</a>.</p>
+          <p>The <a href="https://doi.org/10.1609/aaai.v39i9.33023" target="_blank" rel="noopener noreferrer">paper</a> has the full method and results.</p>
         </div>
       </article>
 
