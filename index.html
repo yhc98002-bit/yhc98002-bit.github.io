@@ -155,6 +155,10 @@
         </header>
         <ul class="news-list reveal">
           <li class="news-item">
+            <time datetime="2026-12">Dec 2026</time>
+            <p><a href="https://openreview.net/forum?id=m2KTgwDNGJ" target="_blank" rel="noopener noreferrer">Same Reward, Different Skills</a> was accepted at <strong>ICLR 2027</strong>. The code, data and trained model are <a href="https://github.com/yhc98002-bit/learning-without-looking" target="_blank" rel="noopener noreferrer">open source</a>.</p>
+          </li>
+          <li class="news-item">
             <time datetime="2026-10">Oct 2026</time>
             <p>Attended EMNLP 2026 in Budapest, where our paper on diagnostic shortcuts in clinical notes appeared.</p>
           </li>
@@ -164,7 +168,7 @@
           </li>
           <li class="news-item">
             <time datetime="2026-10">Oct 2026</time>
-            <p>Posted <a href="https://arxiv.org/abs/2610.01908" target="_blank" rel="noopener noreferrer">Same Reward, Different Skills</a> on arXiv. It is under review at ICLR 2027.</p>
+            <p>Posted <a href="https://arxiv.org/abs/2610.01908" target="_blank" rel="noopener noreferrer">Same Reward, Different Skills</a> on arXiv.</p>
           </li>
           <li class="news-item">
             <time datetime="2026-09">Sep 2026</time>
@@ -204,25 +208,41 @@
               <div class="pub-body">
                 <h3 class="pub-title">Same Reward, Different Skills: When Multimodal RL Learns to Look</h3>
                 <p class="pub-authors"><strong>Haocun Ye</strong>, Xinlong Jiang, Qile Chen, Bingyu Wang, Teng Zhang, Shubai Chen, Tingyu Wu, Zhenkun Zheng, Yiqiang Chen</p>
-                <span class="pub-venue">Preprint · under review at ICLR 2027</span>
+                <span class="pub-venue">ICLR 2027</span>
                 <p class="pub-note">Reinforcement learning with verifiable rewards (RLVR) raises a vision-language model’s benchmark scores even when every training image is swapped for a gray canvas: at 3B, gray-canvas training gets about half of the gain that real images give. So a higher score doesn’t show that the model learned to look. We built training tasks that can only be solved from the image. Two versions of a scene differ in one point, and the answer changes with it. With the same GRPO recipe and reward, Qwen2.5-VL-7B goes from 0.425 to 0.875 at finding the target in held-out scenes, while a matched run on gray canvases gains almost nothing.</p>
+                <div class="pub-release" role="group" aria-label="Open-source release">
+                  <a class="pub-release-card" href="https://github.com/yhc98002-bit/learning-without-looking" target="_blank" rel="noopener noreferrer">
+                    <span class="pub-release-kind">Code · GitHub</span>
+                    <strong class="pub-release-name">learning-without-looking</strong>
+                    <span class="pub-release-desc">Training recipes, the scene generator, evaluation and analysis. Apache-2.0.</span>
+                  </a>
+                  <a class="pub-release-card" href="https://huggingface.co/datasets/Despaireyes613/learning-without-looking" target="_blank" rel="noopener noreferrer">
+                    <span class="pub-release-kind">Data &amp; model · Hugging Face</span>
+                    <strong class="pub-release-name">Scenes, corpora and the 7B model</strong>
+                    <span class="pub-release-desc">The test scenes, grounding suite, training corpora, per-item predictions for every run, and the trained Qwen2.5-VL-7B.</span>
+                  </a>
+                  <a class="pub-release-card" href="https://github.com/yhc98002-bit/learning-without-looking#rebuild-the-papers-numbers-laptop-edition" target="_blank" rel="noopener noreferrer">
+                    <span class="pub-release-kind">Reproduce · laptop</span>
+                    <strong class="pub-release-name"><code>reproduce.py all --check</code></strong>
+                    <span class="pub-release-desc">Rebuilds every table and figure from 22&nbsp;MB of released predictions. No GPU needed.</span>
+                  </a>
+                </div>
                 <div class="pub-links">
+                  <a href="https://openreview.net/forum?id=m2KTgwDNGJ" target="_blank" rel="noopener noreferrer">[Paper]</a>
                   <a href="https://arxiv.org/abs/2610.01908" target="_blank" rel="noopener noreferrer">[arXiv]</a>
                   <a href="https://github.com/yhc98002-bit/learning-without-looking" target="_blank" rel="noopener noreferrer">[Code]</a>
                   <a href="https://huggingface.co/datasets/Despaireyes613/learning-without-looking" target="_blank" rel="noopener noreferrer">[Data &amp; model]</a>
                   <details class="pub-bib">
                     <summary>[BibTeX]</summary>
-                    <pre>@misc{ye2026samereward,
-  title         = {Same Reward, Different Skills: When Multimodal RL
-                   Learns to Look},
-  author        = {Ye, Haocun and Jiang, Xinlong and Chen, Qile and Wang, Bingyu
-                   and Zhang, Teng and Chen, Shubai and Wu, Tingyu
-                   and Zheng, Zhenkun and Chen, Yiqiang},
-  year          = {2026},
-  eprint        = {2610.01908},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2610.01908}
+                    <pre>@inproceedings{ye2027samereward,
+  title     = {Same Reward, Different Skills: When Multimodal RL
+               Learns to Look},
+  author    = {Ye, Haocun and Jiang, Xinlong and Chen, Qile and Wang, Bingyu
+               and Zhang, Teng and Chen, Shubai and Wu, Tingyu
+               and Zheng, Zhenkun and Chen, Yiqiang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=m2KTgwDNGJ}
 }</pre>
                   </details>
                 </div>

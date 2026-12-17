@@ -890,6 +890,75 @@ body.nav-open .nav-toggle .icon-close {
   font-size: 16px;
 }
 
+/* Open-source release: three link cards (code, data and model, reproduce).
+   Tokens only, so both themes follow; one column on phones, three from 768px. */
+.pub-release {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 62em;
+  margin-top: var(--space-3);
+  margin-bottom: 6px;
+}
+
+@media (min-width: 768px) {
+  .pub-release {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pub-release-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.pub-release-card:hover,
+.pub-release-card:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pub-release-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.pub-release-kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pub-release-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.pub-release-name code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pub-release-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
 /* ===== 9. Projects (alternating editorial rows) ===== */
 
 .project-list {
